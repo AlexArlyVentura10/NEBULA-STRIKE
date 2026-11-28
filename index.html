@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080b1d">
+  <meta name="description" content="NEBULA STRIKE — un arcade espacial pixel art creado con HTML, CSS y JavaScript.">
+  <title>NEBULA STRIKE | Pixel Arcade</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="space-noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Nebula Strike inicio">
+      <span class="brand-mark">✦</span><span>NEBULA<span class="brand-accent">STRIKE</span></span>
+    </a>
+    <div class="top-meta"><span class="live-dot"></span> ARCADE SYSTEM <span class="meta-divider">/</span> BUILD 01.26</div>
+    <a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">GITHUB <span>↗</span></a>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span> PIXEL ARCADE EXPERIENCE</p>
+        <h1>DEFEND THE<br><em>GALAXY.</em></h1>
+        <p class="hero-text">Una última línea de defensa. Oleadas alienígenas, energía neón y acción arcade en una galaxia hecha píxel a píxel.</p>
+        <div class="hero-tags"><span>✦ 8-BIT INSPIRED</span><span>✦ HTML5 CANVAS</span><span>✦ 100% FREE</span></div>
+      </div>
+      <div class="hero-art" aria-label="Ilustración pixel art de una nave espacial">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="planet"></div><div class="planet-ring"></div>
+        <div class="hero-ship">▲</div>
+        <span class="art-star star-a">✦</span><span class="art-star star-b">✧</span><span class="art-star star-c">·</span>
+        <div class="art-label">SECTOR 07 <b>● ONLINE</b></div>
+      </div>
+    </section>
+
+    <section class="game-layout" id="play">
+      <div class="game-panel">
+        <div class="panel-head">
+          <div><span class="panel-kicker">MISSION CONTROL</span><h2>SECTOR <b>07</b></h2></div>
+          <div class="status"><span></span> SYSTEM READY</div>
+        </div>
+        <div class="game-frame">
+          <div class="hud">
+            <div><small>SCORE</small><strong id="score">000000</strong></div>
+            <div><small>BEST</small><strong id="best">000000</strong></div>
+            <div><small>HULL</small><strong id="lives">♥ ♥ ♥</strong></div>
+            <div><small>WAVE</small><strong id="wave">01</strong></div>
+          </div>
+          <canvas id="game" width="960" height="600" aria-label="Videojuego de disparos espaciales"></canvas>
+          <div class="screen-overlay" id="overlay">
+            <div class="overlay-card">
+              <div class="mini-logo">✦ NEBULA STRIKE ✦</div>
+              <h3 id="overlay-title">THE GALAXY<br><span>NEEDS YOU</span></h3>
+              <p id="overlay-text">Pilota tu nave, esquiva los ataques y protege el último bastión humano.</p>
+              <button id="start-btn" class="primary-btn">INICIAR MISIÓN <span>→</span></button>
+              <div class="key-hint">[ ← → ] MOVER <i>•</i> [ SPACE ] DISPARAR</div>
+            </div>
+          </div>
+        </div>
+        <div class="game-foot"><span><i class="pulse"></i> ENLACE ESTABLE</span><span>RENDER: PIXEL ENGINE / 60 FPS</span><span>V.1.0.0</span></div>
+      </div>
+
+      <aside class="side-panel">
+        <div class="side-card objective">
+          <span class="side-icon">⌖</span><p class="side-label">OBJETIVO DE MISIÓN</p>
+          <h3>Sobrevive.<br>Contraataca.<br><em>Domina.</em></h3>
+          <p class="side-desc">Destruye las naves enemigas y consigue la mayor puntuación posible.</p>
+        </div>
+        <div class="side-card controls">
+          <p class="side-label">CONTROLES</p>
+          <div class="control-row"><span class="key">A</span><span class="key">D</span><span>Mover nave</span></div>
+          <div class="control-row"><span class="key wide">←</span><span class="key wide">→</span><span>Mover nave</span></div>
+          <div class="control-row"><span class="key space">SPACE</span><span>Disparar</span></div>
+          <div class="control-row"><span class="key">P</span><span>Pausar / continuar</span></div>
+          <div class="touch-hint">En móvil: usa los botones táctiles de abajo.</div>
+        </div>
+        <div class="side-card stats-card">
+          <p class="side-label">TU PROGRESO</p>
+          <div class="stat-line"><span>RÉCORD PERSONAL</span><b id="side-best">000000</b></div>
+          <div class="stat-line"><span>ESTADO</span><b class="cyan" id="mission-state">EN ESPERA</b></div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="mobile-controls">
+      <button id="left-btn" aria-label="Mover a la izquierda">◀</button>
+      <button id="fire-btn" class="fire" aria-label="Disparar">FIRE ✦</button>
+      <button id="right-btn" aria-label="Mover a la derecha">▶</button>
+    </div>
+
+    <section class="feature-strip">
+      <div><span class="feature-icon">▦</span><b>PIXEL ART HD</b><small>Gráficos nítidos y estilo retro.</small></div>
+      <div><span class="feature-icon">⚡</span><b>ACCIÓN ARCADE</b><small>Oleadas que aumentan el desafío.</small></div>
+      <div><span class="feature-icon">⌁</span><b>EN CUALQUIER PANTALLA</b><small>Compatible con PC y móvil.</small></div>
+    </section>
+    <footer><span>© 2026 NEBULA STRIKE</span><span>BUILT WITH <b>♥</b> AND PIXELS</span><a href="#play">VOLVER AL JUEGO ↑</a></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

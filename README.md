@@ -4,7 +4,8 @@
 
 # NEBULA STRIKE
 
-### DEFEND THE GALAXY. ONE PIXEL AT A TIME.
+### DEFEND THE GALAXY. ONE PIXEL AT A TIME(Mejorando README.md).
+
 
 **Un videojuego arcade espacial con estética pixel art, efectos neón y acción inmediata.**
 
